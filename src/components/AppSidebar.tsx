@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Swords, Target, Trophy, Zap, Crown, Palette, Gift, Sparkles, Menu } from "lucide-react";
+import { Swords, Target, Trophy, Zap, Crown, Palette, Gift, Sparkles, HelpCircle } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
 import { useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -17,6 +17,7 @@ const navItems = [
   { to: "/rewards", label: "Rewards", icon: Gift },
   { to: "/customize", label: "Customize", icon: Palette },
   { to: "/supporters", label: "Hall of Fame", icon: Crown },
+  { to: "/faq", label: "FAQ", icon: HelpCircle },
 ];
 
 interface AppSidebarProps {
@@ -48,9 +49,14 @@ export function AppSidebar({ onOpenChangelog }: AppSidebarProps) {
                   <Button 
                     variant="ghost" 
                     size="icon"
-                    className="hover:bg-primary/10 hover:text-primary"
+                    className="relative group hover:bg-primary/20 hover:text-primary border border-primary/30 hover:border-primary/60 transition-all duration-300"
                   >
-                    <Menu className="w-5 h-5" />
+                    {/* Solo Leveling styled menu icon */}
+                    <div className="flex flex-col gap-1 items-center justify-center w-5 h-5">
+                      <span className="block w-4 h-0.5 bg-primary rounded-full shadow-[0_0_6px_hsl(var(--neon-cyan))] group-hover:shadow-[0_0_10px_hsl(var(--neon-cyan))] transition-all duration-300 group-hover:w-5" />
+                      <span className="block w-5 h-0.5 bg-primary rounded-full shadow-[0_0_6px_hsl(var(--neon-cyan))] group-hover:shadow-[0_0_10px_hsl(var(--neon-cyan))] transition-all duration-300" />
+                      <span className="block w-3 h-0.5 bg-primary rounded-full shadow-[0_0_6px_hsl(var(--neon-cyan))] group-hover:shadow-[0_0_10px_hsl(var(--neon-cyan))] transition-all duration-300 group-hover:w-5" />
+                    </div>
                     <span className="sr-only">Open menu</span>
                   </Button>
                 </SheetTrigger>
@@ -99,10 +105,7 @@ export function AppSidebar({ onOpenChangelog }: AppSidebarProps) {
               </h1>
             </div>
             
-            {/* Current page indicator */}
-            <span className="text-sm text-muted-foreground">
-              {navItems.find(item => item.to === location.pathname)?.label || ""}
-            </span>
+            {/* Removed page name indicator per user request */}
           </div>
         </div>
       </header>

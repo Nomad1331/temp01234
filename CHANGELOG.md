@@ -2,6 +2,20 @@
 
 All notable changes to the Solo Leveling System will be documented in this file.
 
+## [1.22.0] - 2025-12-11
+
+### Added
+- **FAQ Page**: Comprehensive help page with 8 categories covering all app features
+  - Getting Started, Daily Quests, Habits, Gates, Rewards, Customization, Supporters, Data & Updates
+  - Accordion-style expandable Q&A format for easy navigation
+
+### Changed
+- **Sidebar Menu Button Redesign**: Replaced generic hamburger icon with Solo Leveling styled button
+  - Asymmetric glowing bars with neon cyan shadow effects
+  - Animated hover state with expanding bars
+  - Border glow matching the app's aesthetic
+- **Removed Page Name Indicator**: Cleaned up header by removing the page name from top right
+
 ## [1.21.0] - 2025-12-11
 
 ### Added
