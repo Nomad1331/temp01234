@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { toast } from "@/hooks/use-toast";
@@ -68,7 +68,7 @@ interface ActiveBoost {
 }
 
 export const XPBoostShop = () => {
-  const { stats, addGold } = usePlayerStats();
+  const { stats, addGold, spendGems } = usePlayerStats();
   const [activeBoost, setActiveBoost] = useState<ActiveBoost | null>(() => {
     const stored = localStorage.getItem("soloLevelingActiveBoost");
     if (!stored) return null;
@@ -92,6 +92,30 @@ export const XPBoostShop = () => {
     }
   });
 
+  // Check for boost expiry and show notification
+  useEffect(() => {
+    if (!activeBoost) return;
+
+    const checkExpiry = () => {
+      const now = new Date();
+      const expires = new Date(activeBoost.expiresAt);
+      
+      if (expires <= now) {
+        setActiveBoost(null);
+        localStorage.removeItem("soloLevelingActiveBoost");
+        toast({
+          title: "⚡ XP Boost Expired",
+          description: "Your XP multiplier has worn off. Purchase another boost to continue earning bonus XP!",
+          duration: 5000,
+        });
+      }
+    };
+
+    // Check every second
+    const interval = setInterval(checkExpiry, 1000);
+    return () => clearInterval(interval);
+  }, [activeBoost]);
+
   const purchaseBoost = (item: BoostItem) => {
     // Check if already has active boost
     if (activeBoost) {
@@ -106,7 +130,7 @@ export const XPBoostShop = () => {
 
     // Check if user has enough resources
     const hasGold = !item.cost.gold || stats.gold >= item.cost.gold;
-    const hasGems = !item.cost.gems || stats.gems >= item.cost.gems;
+    const hasGems = !item.cost.gems || (stats.gems || 0) >= item.cost.gems;
 
     if (!hasGold || !hasGems) {
       playError();
@@ -123,11 +147,7 @@ export const XPBoostShop = () => {
       addGold(-item.cost.gold);
     }
     if (item.cost.gems) {
-      // TODO: Implement gem deduction in usePlayerStats
-      toast({
-        title: "💎 Gems Spent",
-        description: `-${item.cost.gems} Gems`,
-      });
+      spendGems(item.cost.gems);
     }
 
     // Activate boost

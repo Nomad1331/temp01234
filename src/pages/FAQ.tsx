@@ -80,16 +80,16 @@ const faqData = [
     icon: Gift,
     questions: [
       {
-        q: "What currencies are there?",
-        a: "There are three currencies:\n• Gold 💰: Earned from quests and Gates, used in the Reward Centre\n• Gems 💎: Premium currency for special items\n• Credits 🎫: Earned from challenges, used to buy card frames"
+        q: "What currencies are there and how do I earn them?",
+        a: "There are three currencies:\n\n💰 **Gold**:\n• Earned from completing quests (based on XP reward)\n• Earned from clearing Gates\n• Earned from some Challenges\n• Used in the Reward Centre and XP Boost Shop\n\n💎 **Gems**:\n• Earned from completing Weekly Challenges\n• Earned from Necromancer Hard Mode rewards\n• Premium currency for special XP boosts\n\n🎫 **Credits**:\n• Earned from completing quests (XP ÷ 10)\n• Earned from completing Challenges\n• Earned from Necromancer Hard Mode rewards\n• Used to buy card frames in the Card Frame Shop"
       },
       {
         q: "What is the Reward Centre?",
         a: "The Reward Centre lets you define custom rewards (like '1 Hour Free Time' or 'Buy a Snack') and claim them by spending Gold. It's a way to reward yourself for your hard work!"
       },
       {
-        q: "What are XP Boosts?",
-        a: "XP Boosts multiply your XP gains for a limited time. They're available in the XP Boost Shop once you reach Level 10. Boost multipliers range from 1.25x to 2x depending on the boost type and duration."
+        q: "What are XP Boosts and how do they work?",
+        a: "XP Boosts multiply your XP gains for a limited time. Purchase them in the XP Boost Shop (Rewards page) using Gold and/or Gems. When active:\n• All positive XP gains are multiplied (quests, habits, gates, streaks)\n• The boost timer counts down in real-time\n• You'll get a notification when the boost expires\n• Multipliers range from 1.5x to 3x depending on the boost"
       },
     ]
   },
