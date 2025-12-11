@@ -2,6 +2,19 @@
 
 All notable changes to the Solo Leveling System will be documented in this file.
 
+## [1.23.0] - 2025-12-11
+
+### Added
+- **Contact Page**: New page with all contact methods (Gmail, Instagram, Telegram, Discord)
+  - Solo Leveling themed design with glowing cards
+  - Quick connect buttons for each platform
+  - Categories for bug reports, feature suggestions, and general feedback
+
+### Fixed
+- **XP Boosts Now Functional**: XP multiplier boosts from the shop actually apply to XP gains now
+  - Boost multiplier applies to all positive XP (quests, habits, gates, streaks)
+  - XP history now shows when boost was applied (e.g., "2x boosted!")
+
 ## [1.22.0] - 2025-12-11
 
 ### Added

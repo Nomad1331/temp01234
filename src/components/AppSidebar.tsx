@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Swords, Target, Trophy, Zap, Crown, Palette, Gift, Sparkles, HelpCircle } from "lucide-react";
+import { Swords, Target, Trophy, Zap, Crown, Palette, Gift, Sparkles, HelpCircle, Mail } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
 import { useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -18,6 +18,7 @@ const navItems = [
   { to: "/customize", label: "Customize", icon: Palette },
   { to: "/supporters", label: "Hall of Fame", icon: Crown },
   { to: "/faq", label: "FAQ", icon: HelpCircle },
+  { to: "/contact", label: "Contact", icon: Mail },
 ];
 
 interface AppSidebarProps {

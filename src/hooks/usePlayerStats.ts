@@ -34,11 +34,36 @@ export const usePlayerStats = () => {
     }
   }, [stats, hasMounted]);
 
+  // Get active XP boost multiplier
+  const getActiveBoostMultiplier = useCallback((): number => {
+    const stored = localStorage.getItem("soloLevelingActiveBoost");
+    if (!stored) return 1;
+    
+    try {
+      const boost = JSON.parse(stored);
+      if (!boost || !boost.expiresAt) return 1;
+      
+      // Check if expired
+      if (new Date(boost.expiresAt) < new Date()) {
+        localStorage.removeItem("soloLevelingActiveBoost");
+        return 1;
+      }
+      
+      return boost.multiplier || 1;
+    } catch {
+      return 1;
+    }
+  }, []);
+
   const addXP = (amount: number, source?: { type: "quest" | "habit" | "gate" | "streak" | "other"; description: string }) => {
+    // Apply XP boost multiplier (only for positive XP gains)
+    const boostMultiplier = amount > 0 ? getActiveBoostMultiplier() : 1;
+    const boostedAmount = Math.round(amount * boostMultiplier);
+    
     setStats((prev) => {
       const oldLevel = prev.level;
       const oldTotalXP = prev.totalXP;
-      let newTotalXP = prev.totalXP + amount;
+      let newTotalXP = prev.totalXP + boostedAmount;
       let newLevel = prev.level;
       let newPoints = prev.availablePoints;
       let levelsGained = 0;
@@ -65,12 +90,13 @@ export const usePlayerStats = () => {
         });
       }
 
-      // Log XP history
+      // Log XP history (show boosted amount)
       if (source) {
+        const boostNote = boostMultiplier > 1 ? ` (${boostMultiplier}x boosted!)` : "";
         storage.addXPHistoryEntry({
           source: source.type,
-          amount,
-          description: source.description,
+          amount: boostedAmount,
+          description: source.description + boostNote,
           levelsGained,
           oldLevel,
           newLevel,

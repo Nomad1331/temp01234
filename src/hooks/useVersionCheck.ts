@@ -1,6 +1,6 @@
 // Version check hook - auto-updates app code without clearing user data
 // Increment this version whenever you deploy significant updates
-const APP_VERSION = "1.22.0";
+const APP_VERSION = "1.23.0";
 const VERSION_KEY = "soloLevelingAppVersion";
 const LAST_SEEN_VERSION_KEY = "soloLevelingLastSeenVersion";
 
