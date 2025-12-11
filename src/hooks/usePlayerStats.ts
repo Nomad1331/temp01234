@@ -117,7 +117,19 @@ export const usePlayerStats = () => {
   };
 
   const addGold = (amount: number) => {
-    setStats((prev) => ({ ...prev, gold: prev.gold + amount }));
+    setStats((prev) => ({ ...prev, gold: Math.max(0, prev.gold + amount) }));
+  };
+
+  const addGems = (amount: number) => {
+    setStats((prev) => ({ ...prev, gems: Math.max(0, (prev.gems || 0) + amount) }));
+  };
+
+  const spendGems = (amount: number): boolean => {
+    if ((stats.gems || 0) >= amount) {
+      setStats((prev) => ({ ...prev, gems: (prev.gems || 0) - amount }));
+      return true;
+    }
+    return false;
   };
 
   const addCredits = (amount: number) => {
@@ -324,6 +336,8 @@ export const usePlayerStats = () => {
     stats,
     addXP,
     addGold,
+    addGems,
+    spendGems,
     addCredits,
     spendCredits,
     unlockCardFrame,
@@ -336,5 +350,6 @@ export const usePlayerStats = () => {
     applyNecromancerNormalPenalty,
     applyNecromancerHardPenalty,
     applyHardModeRewards,
+    getActiveBoostMultiplier,
   };
 };

@@ -2,6 +2,20 @@
 
 All notable changes to the Solo Leveling System will be documented in this file.
 
+## [1.24.0] - 2025-12-11
+
+### Added
+- **XP Boost Expiry Notification**: Toast notification when your XP boost expires
+- **Gem Spending System**: Gems are now properly deducted when purchasing boosts that cost gems
+
+### Fixed
+- **XP Boost Shop**: Gem costs now correctly deduct from your gem balance
+
+### Changed
+- **FAQ Page Updated**: Expanded currency FAQ with detailed earning methods for Gold, Gems, and Credits
+  - Explained how to earn each currency type
+  - Updated XP Boost information with full details on how multipliers work
+
 ## [1.23.0] - 2025-12-11
 
 ### Added
