@@ -2,6 +2,15 @@
 
 All notable changes to the Solo Leveling System will be documented in this file.
 
+## [1.25.0] - 2025-12-11
+
+### Added
+- **Challenges FAQ Section**: New FAQ category explaining challenge types (Daily, Weekly, Necromancer Mode) and their rewards
+
+### Fixed
+- **FAQ Currency Formatting**: Titles now display with proper bold styling instead of raw markdown asterisks
+- **Necromancer Terminology**: Fixed "Necromancer Mode" to "Necromancer Class" in profile customization FAQ (Necromancer Mode refers to the legendary challenge, Necromancer Class is the feature you enable)
+
 ## [1.24.0] - 2025-12-11
 
 ### Added

@@ -1,6 +1,6 @@
 import { Card } from "@/components/ui/card";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { HelpCircle, Zap, Target, Trophy, Swords, Gift, Palette, Crown, RefreshCw, Save, Skull } from "lucide-react";
+import { HelpCircle, Zap, Target, Trophy, Swords, Gift, Palette, Crown, RefreshCw, Flame } from "lucide-react";
 
 const faqData = [
   {
@@ -81,7 +81,7 @@ const faqData = [
     questions: [
       {
         q: "What currencies are there and how do I earn them?",
-        a: "There are three currencies:\n\n💰 **Gold**:\n• Earned from completing quests (based on XP reward)\n• Earned from clearing Gates\n• Earned from some Challenges\n• Used in the Reward Centre and XP Boost Shop\n\n💎 **Gems**:\n• Earned from completing Weekly Challenges\n• Earned from Necromancer Hard Mode rewards\n• Premium currency for special XP boosts\n\n🎫 **Credits**:\n• Earned from completing quests (XP ÷ 10)\n• Earned from completing Challenges\n• Earned from Necromancer Hard Mode rewards\n• Used to buy card frames in the Card Frame Shop"
+        a: "currencies"
       },
       {
         q: "What is the Reward Centre?",
@@ -99,7 +99,7 @@ const faqData = [
     questions: [
       {
         q: "How do I change my profile?",
-        a: "Go to the Customize page to change your hunter name, avatar, title, and equip card frames. You can also access the tutorial, import/export data, and enable Necromancer Mode from there."
+        a: "Go to the Customize page to change your hunter name, avatar, title, and equip card frames. You can also access the tutorial, import/export data, and enable Necromancer Class from there."
       },
       {
         q: "What are card frames?",
@@ -108,6 +108,28 @@ const faqData = [
       {
         q: "What is Necromancer Mode?",
         a: "It's a hard mode that adds penalties for failing to complete your daily quests. When enabled, missing quests will cost you XP or stats. Only for serious hunters who want extra challenge!"
+      },
+    ]
+  },
+  {
+    category: "Challenges",
+    icon: Flame,
+    questions: [
+      {
+        q: "What are Challenges and how do they work?",
+        a: "Challenges are special objectives that reward you for playing consistently. There are three types: Daily Challenges (reset every 24 hours), Weekly Challenges (reset every 7 days), and a special Legendary Necromancer Mode challenge."
+      },
+      {
+        q: "What rewards do Challenges give?",
+        a: "challengeRewards"
+      },
+      {
+        q: "What is Necromancer Mode?",
+        a: "Necromancer Mode is a legendary weekly challenge that unlocks at Level 15 with Necromancer Class enabled. It's the hardest challenge in the game, requiring you to complete ALL daily quests for 7 consecutive days. Failing even one day resets your progress. The reward is massive: 500 XP, 200 Gold, 50 Gems, and 100 Credits."
+      },
+      {
+        q: "How do I unlock new Challenges?",
+        a: "Challenges unlock based on your level:\n• Level 1: Basic Daily/Weekly Challenges\n• Level 5: More challenging objectives\n• Level 10: Advanced multi-task challenges\n• Level 15: Necromancer Mode (requires Necromancer Class)"
       },
     ]
   },
@@ -153,6 +175,81 @@ const faqData = [
   },
 ];
 
+// Custom content renderer for special FAQ answers
+const renderAnswer = (answer: string) => {
+  if (answer === "currencies") {
+    return (
+      <div className="space-y-4">
+        <p>There are three currencies:</p>
+        <div className="space-y-3">
+          <div>
+            <span className="text-lg">💰 </span>
+            <span className="font-bold text-foreground">Gold</span>
+            <ul className="ml-6 mt-1 list-disc">
+              <li>Earned from completing quests (based on XP reward)</li>
+              <li>Earned from clearing Gates</li>
+              <li>Earned from some Challenges</li>
+              <li>Used in the Reward Centre and XP Boost Shop</li>
+            </ul>
+          </div>
+          <div>
+            <span className="text-lg">💎 </span>
+            <span className="font-bold text-foreground">Gems</span>
+            <ul className="ml-6 mt-1 list-disc">
+              <li>Earned from completing Weekly Challenges</li>
+              <li>Earned from Necromancer Hard Mode rewards</li>
+              <li>Premium currency for special XP boosts</li>
+            </ul>
+          </div>
+          <div>
+            <span className="text-lg">🎫 </span>
+            <span className="font-bold text-foreground">Credits</span>
+            <ul className="ml-6 mt-1 list-disc">
+              <li>Earned from completing quests (XP ÷ 10)</li>
+              <li>Earned from completing Challenges</li>
+              <li>Earned from Necromancer Hard Mode rewards</li>
+              <li>Used to buy card frames in the Card Frame Shop</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    );
+  }
+  
+  if (answer === "challengeRewards") {
+    return (
+      <div className="space-y-3">
+        <div>
+          <span className="font-bold text-foreground">Daily Challenges</span>
+          <ul className="ml-6 mt-1 list-disc">
+            <li>XP (25-75 based on difficulty)</li>
+            <li>Gold (10-30 based on difficulty)</li>
+          </ul>
+        </div>
+        <div>
+          <span className="font-bold text-foreground">Weekly Challenges</span>
+          <ul className="ml-6 mt-1 list-disc">
+            <li>XP (100-200 based on difficulty)</li>
+            <li>Gems (5-15 based on difficulty)</li>
+            <li>Credits (10-30 based on difficulty)</li>
+          </ul>
+        </div>
+        <div>
+          <span className="font-bold text-foreground">Necromancer Mode (Legendary)</span>
+          <ul className="ml-6 mt-1 list-disc">
+            <li>500 XP</li>
+            <li>200 Gold</li>
+            <li>50 Gems</li>
+            <li>100 Credits</li>
+          </ul>
+        </div>
+      </div>
+    );
+  }
+  
+  return answer;
+};
+
 const FAQ = () => {
   return (
     <div className="container mx-auto px-4 py-8 pt-24">
@@ -185,7 +282,7 @@ const FAQ = () => {
                     {item.q}
                   </AccordionTrigger>
                   <AccordionContent className="text-muted-foreground whitespace-pre-line">
-                    {item.a}
+                    {renderAnswer(item.a)}
                   </AccordionContent>
                 </AccordionItem>
               ))}
