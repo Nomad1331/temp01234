@@ -2,6 +2,12 @@
 
 All notable changes to the Solo Leveling System will be documented in this file.
 
+## [1.25.1] - 2025-12-12
+
+### Fixed
+- **Contact Page Header Overlap**: Added top padding to prevent content from being hidden under the navigation bar on mobile
+- **Social Media Preview Image**: Updated og-image.png with new Awakening page screenshot for better social sharing
+
 ## [1.25.0] - 2025-12-11
 
 ### Added
