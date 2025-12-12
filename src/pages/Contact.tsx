@@ -47,7 +47,7 @@ const Contact = () => {
   ];
 
   return (
-    <div className="min-h-screen p-4 md:p-8 max-w-4xl mx-auto">
+    <div className="min-h-screen p-4 md:p-8 pt-20 md:pt-24 max-w-4xl mx-auto">
       {/* Header Section */}
       <div className="text-center mb-12 relative">
         <div className="absolute inset-0 bg-gradient-to-b from-primary/5 to-transparent blur-3xl -z-10" />
