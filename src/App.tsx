@@ -17,6 +17,7 @@ import Customize from "./pages/Customize";
 import Supporters from "./pages/Supporters";
 import FAQ from "./pages/FAQ";
 import Contact from "./pages/Contact";
+import Analytics from "./pages/Analytics";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -60,6 +61,7 @@ const AppContent = () => {
         <Route path="/gates" element={<Gates />} />
         <Route path="/rewards" element={<Rewards />} />
         <Route path="/customize" element={<Customize />} />
+        <Route path="/analytics" element={<Analytics />} />
         <Route path="/supporters" element={<Supporters />} />
         <Route path="/faq" element={<FAQ />} />
         <Route path="/contact" element={<Contact />} />

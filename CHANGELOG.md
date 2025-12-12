@@ -2,6 +2,11 @@
 
 All notable changes to the Solo Leveling System will be documented in this file.
 
+## [1.26.0] - 2025-12-12
+
+### Added
+- **Analytics Page**: New progress analytics with weekly/monthly reports, XP trends, quest completion stats, habit completion rates, and comparison with previous periods
+
 ## [1.25.2] - 2025-12-12
 
 ### Fixed
