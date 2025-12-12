@@ -194,6 +194,66 @@ When remixing this project to a new account:
 
 ---
 
+## Recent Development Sessions (December 2024)
+
+### Session: Analytics & Export Features
+
+**Analytics Page** (`src/pages/Analytics.tsx`):
+- Created new `/analytics` route accessible from sidebar
+- Weekly/monthly progress reports with XP trends
+- Comparison stats with previous period (% change indicators)
+- Charts: XP trend (area chart), Daily activity (bar chart)
+- All-time stats panel
+- **Export functionality**:
+  - Image export (PNG) using html2canvas
+  - Text export with formatted ASCII report
+
+**Habit Bug Fix** (`src/pages/Habits.tsx`):
+- Fixed critical bug where completing one habit caused unrelated habits to auto-finalize as losses
+- Issue: The old logic used `daysElapsed >= habit.goalDays` which triggered when ANY day count matched
+- Fix: Now properly calculates end date as `startDate + goalDays - 1` and only finalizes when:
+  1. User completed ALL required days (early win), OR
+  2. The habit period has FULLY elapsed (past end date)
+
+### Session: FAQ Corrections
+
+**Necromancer FAQ Fix** (`src/pages/FAQ.tsx`):
+- Corrected misinformation about "Necromancer Mode" being a weekly challenge
+- Clarified that "Path of the Necromancer" is a 90-day legendary streak challenge
+- Updated to show it UNLOCKS the Necromancer Class (not requires it)
+- Fixed reward descriptions for Normal vs Hard mode
+
+### Session: Monetization Implementation
+
+**Ko-Fi Supporter System**:
+- Implemented tiered supporter benefits (E-Rank through S-Rank)
+- Created redemption code system for unlocking benefits
+- Built Hall of Hunters page (`/supporters`) for public recognition
+- Designed 4 exclusive supporter frames with transparent centers
+
+---
+
+## Ko-Fi Integration Details
+
+### Supporter Tiers & Benefits
+
+| Tier | Donation | Benefits |
+|------|----------|----------|
+| E-Rank | $2 | Token of appreciation |
+| D-Rank | $3 | Supporter badge on profile |
+| C-Rank | $5 | Badge + Hall of Hunters listing |
+| B-Rank | $10 | Badge + Hall listing + exclusive frame choices |
+| A-Rank | $15 | Badge + Hall listing + custom title + exclusive frame |
+| S-Rank | $20-25 | All above + custom commissioned frame |
+
+### Exclusive Frame IDs (for redemption codes)
+- `guild-master` - B-Rank
+- `national-hunter` - B-Rank  
+- `sovereign` - A-Rank
+- `monarch` - S-Rank
+
+---
+
 ## Contact / Support
 
 - Ko-Fi page: [To be set up by user]

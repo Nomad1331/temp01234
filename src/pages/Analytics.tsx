@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, useRef } from "react";
 import { storage, XPHistoryEntry, Habit } from "@/lib/storage";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -15,8 +15,12 @@ import {
   Trophy,
   ArrowUp,
   ArrowDown,
-  Minus
+  Minus,
+  Download,
+  Image
 } from "lucide-react";
+import { toast } from "@/hooks/use-toast";
+import html2canvas from "html2canvas";
 import { 
   startOfWeek, 
   endOfWeek, 
@@ -44,6 +48,8 @@ import {
 
 const Analytics = () => {
   const [period, setPeriod] = useState<"week" | "month">("week");
+  const [isExporting, setIsExporting] = useState(false);
+  const reportRef = useRef<HTMLDivElement>(null);
   
   const stats = storage.getStats();
   const xpHistory = storage.getXPHistory();
@@ -202,12 +208,99 @@ const Analytics = () => {
         <Minus className="w-3 h-3 mr-1" />
         0{suffix}
       </span>
-    );
+  );
+  };
+
+  // Export as Image
+  const exportAsImage = async () => {
+    if (!reportRef.current) return;
+    
+    setIsExporting(true);
+    try {
+      const canvas = await html2canvas(reportRef.current, {
+        backgroundColor: "#0a0a0f",
+        scale: 2,
+        logging: false,
+        useCORS: true,
+      });
+      
+      const link = document.createElement("a");
+      link.download = `analytics-report-${period}-${format(new Date(), "yyyy-MM-dd")}.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+      
+      toast({
+        title: "📸 Image Exported",
+        description: "Your analytics report has been saved as an image.",
+      });
+    } catch (error) {
+      toast({
+        title: "Export Failed",
+        description: "Could not export the report. Please try again.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsExporting(false);
+    }
+  };
+
+  // Export as Text Report
+  const exportAsText = () => {
+    const data = period === "week" ? analytics.week : analytics.month;
+    const periodName = period === "week" ? "Weekly" : "Monthly";
+    
+    const report = `
+╔══════════════════════════════════════════════════════════════════╗
+║              SOLO LEVELING HABIT TRACKER                         ║
+║              ${periodName.toUpperCase()} PROGRESS REPORT                            ║
+╠══════════════════════════════════════════════════════════════════╣
+║  Generated: ${format(new Date(), "MMMM d, yyyy 'at' h:mm a")}
+║  Player: ${stats.name} | Level ${stats.level} | ${stats.rank}
+╠══════════════════════════════════════════════════════════════════╣
+
+📊 ${periodName.toUpperCase()} SUMMARY
+────────────────────────────────────────
+• XP Earned: ${data.current.xp.toLocaleString()} XP
+• Quests Completed: ${data.current.quests}
+• Habit Completion Rate: ${data.current.habitRate.toFixed(1)}%
+• Levels Gained: ${data.current.levelsGained}
+
+📈 COMPARED TO PREVIOUS ${period.toUpperCase()}
+────────────────────────────────────────
+• XP Change: ${xpChange >= 0 ? "+" : ""}${xpChange.toFixed(1)}%
+• Quest Change: ${questChange >= 0 ? "+" : ""}${questChange.toFixed(1)}%
+• Habit Rate Change: ${habitChange >= 0 ? "+" : ""}${habitChange.toFixed(1)} points
+
+🔥 STREAK STATUS
+────────────────────────────────────────
+• Current Streak: ${streak.currentStreak} days
+• Longest Streak: ${streak.longestStreak} days
+
+🏆 ALL-TIME STATS
+────────────────────────────────────────
+• Total XP: ${stats.totalXP.toLocaleString()}
+• Current Level: ${stats.level}
+• Total Activities: ${xpHistory.length}
+
+╚══════════════════════════════════════════════════════════════════╝
+    `.trim();
+
+    const blob = new Blob([report], { type: "text/plain" });
+    const link = document.createElement("a");
+    link.download = `analytics-report-${period}-${format(new Date(), "yyyy-MM-dd")}.txt`;
+    link.href = URL.createObjectURL(blob);
+    link.click();
+    URL.revokeObjectURL(link.href);
+
+    toast({
+      title: "📄 Report Exported",
+      description: "Your analytics report has been saved as a text file.",
+    });
   };
 
   return (
     <main className="pt-20 pb-8 px-4 min-h-screen">
-      <div className="max-w-6xl mx-auto space-y-6">
+      <div className="max-w-6xl mx-auto space-y-6" ref={reportRef}>
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
@@ -218,16 +311,40 @@ const Analytics = () => {
             <p className="text-muted-foreground mt-1">Track your growth and performance over time</p>
           </div>
           
-          <Tabs value={period} onValueChange={(v) => setPeriod(v as "week" | "month")} className="w-auto">
-            <TabsList className="bg-card/50 border border-primary/20">
-              <TabsTrigger value="week" className="data-[state=active]:bg-primary/20 data-[state=active]:text-primary">
-                Weekly
-              </TabsTrigger>
-              <TabsTrigger value="month" className="data-[state=active]:bg-primary/20 data-[state=active]:text-primary">
-                Monthly
-              </TabsTrigger>
-            </TabsList>
-          </Tabs>
+          <div className="flex items-center gap-3 flex-wrap">
+            <Tabs value={period} onValueChange={(v) => setPeriod(v as "week" | "month")} className="w-auto">
+              <TabsList className="bg-card/50 border border-primary/20">
+                <TabsTrigger value="week" className="data-[state=active]:bg-primary/20 data-[state=active]:text-primary">
+                  Weekly
+                </TabsTrigger>
+                <TabsTrigger value="month" className="data-[state=active]:bg-primary/20 data-[state=active]:text-primary">
+                  Monthly
+                </TabsTrigger>
+              </TabsList>
+            </Tabs>
+            
+            <div className="flex gap-2">
+              <Button 
+                variant="outline" 
+                size="sm" 
+                onClick={exportAsImage}
+                disabled={isExporting}
+                className="border-primary/30 hover:bg-primary/10"
+              >
+                <Image className="w-4 h-4 mr-2" />
+                {isExporting ? "Exporting..." : "Image"}
+              </Button>
+              <Button 
+                variant="outline" 
+                size="sm" 
+                onClick={exportAsText}
+                className="border-primary/30 hover:bg-primary/10"
+              >
+                <Download className="w-4 h-4 mr-2" />
+                Text
+              </Button>
+            </div>
+          </div>
         </div>
 
         {/* Summary Card */}
