@@ -119,14 +119,31 @@ const Habits = () => {
       if (habit.status !== "active") return habit;
 
       const start = new Date(habit.startDate);
-      const daysElapsed = Math.floor((now.getTime() - start.getTime()) / (1000 * 60 * 60 * 24)) + 1;
+      // Calculate the end date of the habit period (startDate + goalDays - 1)
+      const endDate = new Date(start);
+      endDate.setDate(endDate.getDate() + habit.goalDays - 1);
+      endDate.setHours(23, 59, 59, 999); // End of the last day
+      
       const completedDays = Object.values(habit.completionGrid).filter(Boolean).length;
       
-      // Check if habit period is complete
-      const isPeriodComplete = daysElapsed >= habit.goalDays || completedDays >= habit.goalDays;
+      // Only finalize if:
+      // 1. User completed all required days (early win), OR
+      // 2. The habit period has FULLY elapsed (past end date)
+      const hasCompletedAllDays = completedDays >= habit.goalDays;
+      const hasPeriodFullyElapsed = now > endDate;
       
-      if (isPeriodComplete) {
-        // Auto-determine win/loss: 95% completion rate = win
+      if (hasCompletedAllDays) {
+        // Early win - user completed all days before period ended
+        updated = true;
+        habitsToFinalize.push({ habit, won: true });
+        
+        return {
+          ...habit,
+          status: "won" as const,
+          endDate: nowStr,
+        };
+      } else if (hasPeriodFullyElapsed) {
+        // Period ended - check completion rate
         const completionRate = completedDays / habit.goalDays;
         const won = completionRate >= 0.95;
         

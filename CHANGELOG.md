@@ -2,6 +2,18 @@
 
 All notable changes to the Solo Leveling System will be documented in this file.
 
+## [1.27.0] - 2025-12-12
+
+### Added
+- **Analytics Export**: Export progress reports as image (PNG) or text file with detailed stats
+  - Image export captures full analytics dashboard with charts
+  - Text export creates formatted ASCII report with all metrics
+
+### Fixed
+- **Habit Auto-Completion Bug**: Fixed issue where completing one habit would cause unrelated habits to be marked as "Defeated"
+  - Habits now only finalize when ALL goal days have been completed (early win) or the full period has elapsed
+  - Fixed calculation logic to properly check end date instead of just days elapsed
+
 ## [1.26.0] - 2025-12-12
 
 ### Added
