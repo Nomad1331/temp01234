@@ -106,8 +106,8 @@ const faqData = [
         a: "Card frames are decorative borders for your stats card. You can purchase them with Credits in the Card Frame Shop. Rarer frames have more elaborate designs and animations."
       },
       {
-        q: "What is Necromancer Mode?",
-        a: "It's a hard mode that adds penalties for failing to complete your daily quests. When enabled, missing quests will cost you XP or stats. Only for serious hunters who want extra challenge!"
+        q: "What is Necromancer Class?",
+        a: "The Necromancer Class is unlocked by completing the legendary 90-day streak challenge. Once unlocked, it enables Necromancer Mode which adds penalties for failing to complete your daily quests. When enabled, missing quests will cost you XP or stats. Only for serious hunters who want extra challenge!"
       },
     ]
   },
@@ -124,12 +124,12 @@ const faqData = [
         a: "challengeRewards"
       },
       {
-        q: "What is Necromancer Mode?",
-        a: "Necromancer Mode is a legendary weekly challenge that unlocks at Level 15 with Necromancer Class enabled. It's the hardest challenge in the game, requiring you to complete ALL daily quests for 7 consecutive days. Failing even one day resets your progress. The reward is massive: 500 XP, 200 Gold, 50 Gems, and 100 Credits."
+        q: "What is the Path of the Necromancer challenge?",
+        a: "The Path of the Necromancer is a legendary 90-day streak challenge that UNLOCKS the Necromancer Class. You must maintain a 90-day consecutive streak without breaking it. Choose Normal Mode (5% stat penalty on failure) or Hard Mode (total reset on failure, but grants +10 levels, +20 all stats, +100 credits, +5 gold, +5 gems on completion). This is the ultimate test of dedication!"
       },
       {
         q: "How do I unlock new Challenges?",
-        a: "Challenges unlock based on your level:\n• Level 1: Basic Daily/Weekly Challenges\n• Level 5: More challenging objectives\n• Level 10: Advanced multi-task challenges\n• Level 15: Necromancer Mode (requires Necromancer Class)"
+        a: "Daily and Weekly Challenges are available from Level 1. The legendary Path of the Necromancer challenge is always available on the Quests page - no level requirement! Complete it to unlock the Necromancer Class."
       },
     ]
   },
@@ -235,12 +235,10 @@ const renderAnswer = (answer: string) => {
           </ul>
         </div>
         <div>
-          <span className="font-bold text-foreground">Necromancer Mode (Legendary)</span>
+          <span className="font-bold text-foreground">Path of the Necromancer (Legendary 90-Day)</span>
           <ul className="ml-6 mt-1 list-disc">
-            <li>500 XP</li>
-            <li>200 Gold</li>
-            <li>50 Gems</li>
-            <li>100 Credits</li>
+            <li>Normal Mode: Unlocks Necromancer Class</li>
+            <li>Hard Mode: Unlocks Necromancer Class + 10 Levels + 20 All Stats + 100 Credits + 5 Gold + 5 Gems</li>
           </ul>
         </div>
       </div>

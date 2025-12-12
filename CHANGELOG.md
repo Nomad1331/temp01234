@@ -2,6 +2,11 @@
 
 All notable changes to the Solo Leveling System will be documented in this file.
 
+## [1.25.2] - 2025-12-12
+
+### Fixed
+- **FAQ Necromancer Info**: Corrected all FAQ entries about the Necromancer challenge - it's a 90-day legendary streak challenge that UNLOCKS the Necromancer Class, not a weekly challenge requiring Level 15
+
 ## [1.25.1] - 2025-12-12
 
 ### Fixed
